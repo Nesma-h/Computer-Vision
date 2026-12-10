@@ -1,0 +1,2 @@
+# Optional: only needed for the YOLOv8/v9 pose variant in src/yolo_pose.py
+ultralytics>=8.2

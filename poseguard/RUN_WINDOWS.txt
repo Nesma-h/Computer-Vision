@@ -1,0 +1,74 @@
+PoseGuard - Real-Time Fall Detection
+How to run it on Windows
+====================================
+
+You need Python 3.10 or 3.11 (not 3.13) and internet access for the one-time
+library install. Everything runs on your own laptop; the camera is read locally.
+
+1) Install Python from python.org and tick "Add python.exe to PATH" during setup.
+
+2) Unzip this folder somewhere simple, for example:
+   C:\Users\<your-name>\Desktop\poseguard
+
+3) Open Command Prompt (press Win+R, type cmd, press Enter) and go into the folder:
+
+   cd C:\Users\<your-name>\Desktop\poseguard
+
+   Use Command Prompt, not PowerShell: PowerShell blocks the venv activate script
+   unless you change its execution policy.
+
+4) Create a virtual environment and activate it:
+
+   py -3 -m venv .venv
+   .venv\Scripts\activate
+
+   If "py" is not recognised, use "python" instead of "py -3" in the first command.
+
+5) Install the libraries (one time, needs internet):
+
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+
+6) Train the five models. This writes minmax.joblib and the model files into
+   the models folder and takes about a minute:
+
+   python scripts\train.py
+
+7) Start PoseGuard:
+
+   streamlit run app.py
+
+   The browser opens on http://localhost:8501 (if it does not, open that
+   address yourself). Keep the Command Prompt window open while you use the app.
+
+Camera
+------
+Camera tab -> "Live (real time)" reads your webcam directly and classifies every
+frame. Press "Start live camera". If the camera does not open:
+- close Zoom, Teams or the Camera app, then try again;
+- Windows Settings > Privacy & security > Camera: allow apps to use the camera;
+- try camera 1 or 2 in the Camera tab.
+"Snapshot" mode takes a single photo through the browser instead.
+
+Optional commands
+-----------------
+Process a video from the command line:
+   python scripts\process_video.py --video test.mp4
+
+Live webcam window without Streamlit (press ESC to quit):
+   python scripts\run_webcam.py
+
+Collect your own data and retrain:
+   python scripts\collect_dataset.py --source webcam --label up --out data\up_mine.csv --seconds 20
+   python scripts\collect_dataset.py --source video --label down --video falls.mp4 --out data\down_mine.csv
+   python scripts\merge_dataset.py --up data\up_mine.csv --down data\down_mine.csv
+   python scripts\train.py
+
+Troubleshooting
+---------------
+- "python is not recognised": reinstall Python with "Add python.exe to PATH" ticked,
+  or use "py" instead of "python".
+- PowerShell says "running scripts is disabled": use Command Prompt (cmd) instead.
+- mediapipe fails to install: you are probably on Python 3.12/3.13, install 3.10 or 3.11.
+- First run needs internet: MediaPipe downloads its pose model once into models\.
+- The camera needs the app to run locally (localhost). Do not open it from another machine.
