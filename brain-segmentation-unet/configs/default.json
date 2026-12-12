@@ -1,0 +1,15 @@
+{
+  "architecture": "Unet",
+  "encoder": "resnet34",
+  "encoder_weights": "imagenet",
+  "in_channels": 1,
+  "classes": 1,
+  "image_size": 256,
+  "batch_size": 8,
+  "epochs": 30,
+  "learning_rate": 0.0001,
+  "weight_decay": 1e-05,
+  "freeze_encoder_epochs": 2,
+  "threshold": 0.5,
+  "seed": 42
+}

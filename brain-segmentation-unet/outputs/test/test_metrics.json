@@ -1,0 +1,7 @@
+{
+  "test_samples": 471,
+  "dice_coefficient": 0.7809672577944564,
+  "iou": 0.6841157378927674,
+  "threshold": 0.5,
+  "checkpoint": "outputs\\best_model.pth"
+}

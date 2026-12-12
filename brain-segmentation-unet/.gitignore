@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+
+# Data and experiment outputs
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+outputs/*
+!outputs/.gitkeep
+*.pth
+*.pt
+*.ckpt
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Final trained model and evaluation artifacts
+!outputs/best_model.pth
+!outputs/history.csv
+!outputs/loss_curve.png
+!outputs/dice_curve.png
+!outputs/test/
+outputs/test/*
+!outputs/test/test_metrics.json
+
+# Final trained model and evaluation artifacts
+!outputs/best_model.pth
+!outputs/history.csv
+!outputs/loss_curve.png
+!outputs/dice_curve.png
+!outputs/test/
+outputs/test/*
+!outputs/test/test_metrics.json
